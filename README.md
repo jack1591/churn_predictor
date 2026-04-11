@@ -6,9 +6,10 @@
 ![ClickHouse](https://img.shields.io/badge/ClickHouse-FFCC01?logo=clickhouse&logoColor=black)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.95-009688?logo=fastapi&logoColor=white)
 
 > End-to-end ML-пайплайн для предсказания оттока клиентов финтех-компании.  
-> Данные обрабатываются через **PySpark**, хранятся в **ClickHouse**, оркестрация через **Apache Airflow**, визуализация в **Grafana**.
+> Данные обрабатываются через **PySpark**, хранятся в **ClickHouse**, оркестрация через **Apache Airflow**, визуализация в **Grafana**. С помощью **FastAPI** Реализована возможность получения предсказаний моделей по запросу.
 
 ---
 
@@ -22,6 +23,7 @@
 - [Структура проекта](#-структура-проекта)
 - [Запуск](#-запуск)
 - [Результаты моделей](#-результаты-моделей)
+- [Использование результатов работы моделей](#-использование-результатов-работы-моделей)
 - [Grafana](#-grafana)
 
 ---
@@ -53,6 +55,7 @@
 | **ClickHouse** | Хранение сырых данных, фичей, предсказаний и метрик моделей |
 | **Apache Airflow** | Оркестрация: DAG с 7 тасками, еженедельный запуск |
 | **Grafana** | Дашборды: метрики моделей, распределение предсказаний, аналитика клиентов |
+| **FastAPI** | Эндпоинт для получения предсказаний |
 | **Docker** | Инфраструктура: все сервисы в `docker-compose` (Airflow, ClickHouse, Grafana) |
 | **Python** | pandas, clickhouse-connect, Jupyter Notebooks |
 
@@ -212,6 +215,28 @@ docker-compose up -d
 | Logistic Regression | 0.6607 | 0.7649 | 0.6364 | 0.6424 | 0.6909 | 0.6364 |
 | Random Forest | 0.7500 | 0.8516 | 0.6364 | 0.6424 | 0.6909 | 0.6364 |
 | **Gradient Boosting** | **0.7500** | **0.8788** | **0.7273** | **0.7319** | **0.7485** | **0.7273** |
+
+---
+
+## 💻 Использование результатов работы моделей
+
+Для быстрого доступа к предсказаниям моделей используется **FastAPI**. Один эндпоинт позволяет получить результаты всех трёх моделей по конкретному клиенту.
+
+**Эндпоинт:**
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| GET   | `/predict/{customer_id}` | Возвращает предсказания Logistic Regression, Random Forest и Gradient Boosted Trees для клиента с указанным `customer_id`. |
+
+**Пример запроса:**
+```
+http://localhost:8000/predict/16783564
+```
+
+**Пример ответа:**
+```
+{"customer_id":16783564,"logreg_pred":1,"forest_pred":1,"boosting_pred":1}
+```
 
 ---
 
