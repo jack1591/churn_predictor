@@ -77,6 +77,9 @@
       collect_predictions        (Task 5)
 ```
 
+<img width="1224" height="772" alt="churn_prediction_bezyazychnyy_dag-graph" src="https://github.com/user-attachments/assets/5f22aec2-d057-4f9a-83c1-e58f7db63f72" />
+
+
 ---
 
 ## 📝 Описание тасков
@@ -221,3 +224,9 @@ docker-compose up -d
 - Сравнение профилей лояльного клиента и клиента, который ушел
 
 **Datasource:** ClickHouse → `clickhouse:9000`, user `default`, без пароля.
+
+![grafana_1](https://github.com/user-attachments/assets/c0ec4b08-4016-4c0e-b8c3-3d2433f9bd2e)
+
+![grafana_2](https://github.com/user-attachments/assets/ceefd264-89e2-4f9a-9b6a-cbdea55aae91)
+
+![grafana_3](https://github.com/user-attachments/assets/b0de33df-7c12-44ee-a9a2-d71e044839cb)
