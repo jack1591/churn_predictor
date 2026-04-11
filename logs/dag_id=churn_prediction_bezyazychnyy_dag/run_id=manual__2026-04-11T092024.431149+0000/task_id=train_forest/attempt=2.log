@@ -1,0 +1,17 @@
+{"timestamp":"2026-04-11T09:53:29.460297Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-04-11T09:53:29.470199Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/churn_prediction_dag.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-04-11T09:53:32.940858Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/churn_prediction_dag.py","lineno":6,"logger":"py.warnings"}
+{"timestamp":"2026-04-11T09:53:32.941494Z","level":"warning","event":"The `airflow.operators.bash.BashOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.bash.BashOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/churn_prediction_dag.py","lineno":7,"logger":"py.warnings"}
+{"timestamp":"2026-04-11T09:53:34.354211Z","level":"error","event":"WARNING: Using incubator modules: jdk.incubator.vector","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:53:40.296358Z","level":"error","event":"Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:53:40.297658Z","level":"error","event":"Setting default log level to \"WARN\".","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:53:40.298633Z","level":"error","event":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:53:41.221725Z","level":"error","event":"26/04/11 09:53:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:54:02.853108Z","level":"error","event":"26/04/11 09:54:02 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.","logger":"task.stderr"}
+{"timestamp":"2026-04-11T09:55:51.313317Z","level":"info","event":"AUC-ROC:   0.7500","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:55:51.316328Z","level":"info","event":"AUC-PR:    0.8788","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:55:51.317623Z","level":"info","event":"Accuracy:  0.7273","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:55:51.319070Z","level":"info","event":"F1:        0.7319","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:55:51.320848Z","level":"info","event":"Precision: 0.7485","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:55:51.324062Z","level":"info","event":"Recall:    0.7273","logger":"task.stdout"}
+{"timestamp":"2026-04-11T09:56:06.409508Z","level":"info","event":"Предсказания: /opt/airflow/data/predictions/random_forest_predictions.parquet","logger":"task.stdout"}
